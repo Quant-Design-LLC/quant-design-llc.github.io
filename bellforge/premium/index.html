@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellForge Premium · Kettlebell workouts, programs and meal plans</title>
+<meta name="description" content="Every BellForge kettlebell workout, all 11 programs, unlimited custom workouts and full weekly meal plans. 7-day free trial.">
+<meta property="og:title" content="BellForge Premium">
+<meta property="og:description" content="Every kettlebell workout, every program, full meal plans. 7 days free.">
+<style>
+  :root{--bg:#0c0908;--surface:#161110;--line:#302722;--ink:#f4ede6;--muted:#ab9d92;--accent:#eb6834;--good:#5cc98a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:560px;margin:0 auto;padding:36px 18px 64px}
+  .badge{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:12px;letter-spacing:.14em;padding:4px 10px;border-radius:6px}
+  h1{font-size:34px;line-height:1.1;margin:12px 0 8px;letter-spacing:-.01em}
+  h2{font-size:20px;margin:0 0 10px}
+  .muted{color:var(--muted)} .small{font-size:13.5px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+  .perk{display:flex;gap:12px;margin:12px 0}.perk>span{font-size:24px;line-height:1.2}.perk b{display:block}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.05em}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f0b0a;color:var(--ink);font-size:16px}
+  button,.btn{display:block;width:100%;text-align:center;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin-top:14px;text-decoration:none}
+  button.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+  button:disabled{opacity:.6}
+  .plan{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border:2px solid var(--line);border-radius:12px;margin-top:10px;cursor:pointer;background:none;color:var(--ink);text-align:left;font-weight:400}
+  .plan[aria-checked=true]{border-color:var(--accent);background:rgba(235,104,52,.1)}
+  .plan b{font-size:17px}.save{background:rgba(92,201,138,.15);color:var(--good);font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px}
+  .err{color:#ff8a7a;font-size:14px;margin-top:10px} .ok{color:var(--good)}
+  .switch{background:none;border:0;color:var(--accent);font-weight:600;padding:0;margin-top:12px;width:auto;display:inline;font-size:14px}
+  .fine{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.45}
+  a{color:var(--accent)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">BELLFORGE PREMIUM</span>
+  <h1>Train harder. Plan smarter.</h1>
+  <p class="muted">Kettlebell workouts with a coach in your ear, multi-week programs and meal plans built around your goals. Try everything free for 7 days.</p>
+
+  <div class="card">
+    <div class="perk"><span>💪</span><div><b>Every workout</b><span class="muted small">170 guided sessions, including Advanced and BellForge Originals</span></div></div>
+    <div class="perk"><span>📅</span><div><b>All 11 programs</b><span class="muted small">From your first swing to double bells, week by week</span></div></div>
+    <div class="perk"><span>🛠️</span><div><b>Unlimited custom workouts</b><span class="muted small">Build your own, share them and grow a following</span></div></div>
+    <div class="perk"><span>🥗</span><div><b>Full meal plans</b><span class="muted small">250 recipes, your whole week and a grocery list</span></div></div>
+  </div>
+
+  <!-- Step 1: account -->
+  <div class="card" id="acct">
+    <h2 id="acct-h">Step 1 · Your BellForge account</h2>
+    <p class="muted small" id="acct-p">Premium is linked to your account, so it unlocks on your phone as soon as you sign in to the app with the same email.</p>
+    <form id="auth">
+      <label for="em">Email</label><input id="em" type="email" autocomplete="email" required>
+      <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" minlength="8" required>
+      <button type="submit" id="go">Create account</button>
+      <div class="err" id="aerr" hidden></div>
+      <button type="button" class="switch" id="sw">Already have an account? Sign in</button>
+    </form>
+    <div id="signed" hidden><p>Signed in as <b id="who"></b>. <button type="button" class="switch" id="out">Not you?</button></p></div>
+  </div>
+
+  <!-- Step 2: plan -->
+  <div class="card" id="buy">
+    <h2>Step 2 · Pick your plan</h2>
+    <div role="radiogroup" aria-label="Plan">
+      <button type="button" class="plan" role="radio" aria-checked="true" data-plan="yearly"><span><b>Yearly</b><span class="save">Founder price · save 67%</span><br><span class="muted small">7 days free, then $39.99 per year ($3.33/mo)</span></span><span aria-hidden="true">●</span></button>
+      <button type="button" class="plan" role="radio" aria-checked="false" data-plan="monthly"><span><b>Monthly</b><br><span class="muted small">7 days free, then $9.99 per month</span></span><span aria-hidden="true">○</span></button>
+    </div>
+    <button type="button" id="checkout" disabled>Start my free 7-day trial</button>
+    <div class="err" id="berr" hidden></div>
+    <p class="fine">Free for 7 days, then billed by card through our secure checkout (Stripe) at the price shown. Renews automatically until you cancel. Cancel anytime from the link in your receipt email, at least 24 hours before renewal to avoid the next charge. By subscribing you agree to the <a href="../terms/">Terms</a> and <a href="../privacy/">Privacy Policy</a>.</p>
+  </div>
+
+  <div class="card" id="done" hidden>
+    <h2 class="ok">You're in. Welcome to Premium!</h2>
+    <p>Open BellForge on your phone and sign in with <b id="who2">the same email</b>. Premium unlocks automatically.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.quants.bellforge">Get BellForge on Google Play</a>
+    <a class="btn" style="background:none;border:1px solid var(--line)" href="https://apps.apple.com/app/id6836445138">Get BellForge on the App Store</a>
+  </div>
+  <p class="fine" style="text-align:center;margin-top:24px">Questions? <a href="mailto:development@quant-design.com">development@quant-design.com</a> · Quant Design LLC</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// RevenueCat Web Purchase Links (Stripe checkout). Paste each link from RevenueCat > Web.
+const BUY_LINKS = { yearly: '', monthly: '' };
+const sb = supabase.createClient('https://kwxwcuvsaldmebqfxwxy.supabase.co', 'sb_publishable_SA6pj51ZNUxcN5Wb_LPTOg_-cObg6f2');
+const $ = id => document.getElementById(id);
+let signup = true, user = null, plan = 'yearly';
+function paint(){
+  $('auth').hidden = !!user; $('signed').hidden = !user; if(user){ $('who').textContent = user.email; $('who2').textContent = user.email; }
+  $('acct-h').textContent = user ? 'Step 1 · Signed in ✓' : 'Step 1 · Your BellForge account';
+  $('go').textContent = signup ? 'Create account' : 'Sign in';
+  $('sw').textContent = signup ? 'Already have an account? Sign in' : 'New to BellForge? Create an account';
+  $('pw').autocomplete = signup ? 'new-password' : 'current-password';
+  $('checkout').disabled = !user;
+  $('checkout').textContent = user ? 'Start my free 7-day trial' : 'Sign in above to continue';
+}
+function err(el, m){ $(el).hidden = !m; $(el).textContent = m || ''; }
+$('sw').onclick = () => { signup = !signup; err('aerr'); paint(); };
+$('out').onclick = async () => { await sb.auth.signOut(); user = null; paint(); };
+document.querySelectorAll('.plan').forEach(b => b.onclick = () => { plan = b.dataset.plan;
+  document.querySelectorAll('.plan').forEach(x => { const on = x === b; x.setAttribute('aria-checked', on); x.lastElementChild.textContent = on ? '●' : '○'; }); });
+$('auth').onsubmit = async e => { e.preventDefault(); err('aerr'); const email = $('em').value.trim(), password = $('pw').value; $('go').disabled = true;
+  try{
+    const r = signup ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
+    if(r.error) throw r.error;
+    if(!r.data.session){ err('aerr', 'Check your email to confirm your account, then come back and sign in.'); signup = false; paint(); return; }
+    user = r.data.session.user; paint();
+  }catch(x){ const m = x.message || ''; err('aerr', /already registered/i.test(m) ? 'That email already has an account. Sign in instead.' : /Invalid login/i.test(m) ? 'Wrong email or password.' : m || 'Something went wrong. Try again.'); if(/already registered/i.test(m)){ signup = false; paint(); } }
+  finally{ $('go').disabled = false; } };
+$('checkout').onclick = () => { err('berr'); const link = BUY_LINKS[plan];
+  if(!user) return; if(!link) return err('berr', 'Checkout opens soon. Please check back shortly.');
+  location.href = link.replace(/\/$/, '') + '/' + encodeURIComponent(user.id); };
+(async () => {
+  if(new URLSearchParams(location.search).has('done')){ $('done').hidden = false; $('buy').hidden = true; }
+  const { data } = await sb.auth.getSession(); user = data.session ? data.session.user : null; paint();
+})();
+</script>
+</body>
+</html>
