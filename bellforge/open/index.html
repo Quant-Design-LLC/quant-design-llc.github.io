@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open in BellForge</title>
+<meta name="description" content="Kettlebell and bodyweight workouts, challenges with friends and meal plans.">
+<meta property="og:title" content="Train with me on BellForge">
+<meta property="og:description" content="Kettlebell and bodyweight workouts, challenges with friends and meal plans. Tap to open.">
+<meta property="og:image" content="https://quant-design-llc.github.io/bellforge/open/icon.png">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{--bg:#0c0908;--surface:#161110;--line:#302722;--ink:#f4ede6;--muted:#ab9d92;--accent:#eb6834}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:480px;margin:0 auto;padding:40px 20px 56px;text-align:center}
+  img.logo{width:96px;height:96px;border-radius:22px}
+  h1{font-size:28px;line-height:1.15;margin:18px 0 8px}
+  p{margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:14px}
+  .btn{display:block;width:100%;padding:15px 18px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;margin-top:12px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+  .pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  .code{display:inline-block;font:700 20px ui-monospace,Menlo,monospace;letter-spacing:.12em;background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:10px;margin-top:4px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:22px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon.png" alt="BellForge">
+  <h1 id="title">Train with me on BellForge</h1>
+  <p class="muted" id="sub">Kettlebell and bodyweight workouts, challenges with friends and meal plans.</p>
+  <a class="btn pri" id="open" href="#">Open in BellForge</a>
+  <div class="card">
+    <p><b>Don't have BellForge yet?</b> Get it free, then tap this link again.</p>
+    <a class="btn" id="ios" href="https://apps.apple.com/app/id6836445138">Download on the App Store</a>
+    <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.quants.bellforge">Get it on Google Play</a>
+    <p class="small muted" id="hint" style="margin-top:12px"></p>
+  </div>
+</main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = (q.get('w') || '').toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 6);
+  var u = (q.get('u') || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20);
+  var c = (q.get('c') || '').replace(/[^0-9a-fA-F-]/g, '').slice(0, 36);
+  var t = document.getElementById('title'), s = document.getElementById('sub'), hint = document.getElementById('hint');
+  if (w) { t.textContent = 'Try this BellForge workout'; s.textContent = 'Open it in the app to see the moves and start the timer.';
+    hint.innerHTML = 'Or open BellForge, go to Workouts, then Community, and enter the code <span class="code">' + w + '</span>'; }
+  else if (c) { t.textContent = 'Join my BellForge challenge'; s.textContent = u ? 'From @' + u + '. Open the app to join and see the leaderboard.' : 'Open the app to join and see the leaderboard.';
+    if (u) hint.textContent = 'In the app, add @' + u + ' on the Social tab to join.'; }
+  else if (u) { t.textContent = 'Add @' + u + ' on BellForge'; s.textContent = 'Become friends to compare workouts and challenge each other.';
+    hint.textContent = 'In the app, add @' + u + ' on the Social tab.'; }
+  var params = new URLSearchParams(); if (w) params.set('w', w); if (u) params.set('u', u); if (c) params.set('c', c);
+  var qs = params.toString();
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var store = isAndroid ? document.getElementById('android').href : document.getElementById('ios').href;
+  var deep = 'bellforge://open' + (qs ? '?' + qs : '');
+  var openHref = isAndroid
+    ? 'intent://open' + (qs ? '?' + qs : '') + '#Intent;scheme=bellforge;package=com.quants.bellforge;S.browser_fallback_url=' + encodeURIComponent(store) + ';end'
+    : deep;
+  var btn = document.getElementById('open'); btn.href = openHref;
+  if (isAndroid) document.getElementById('ios').style.display = 'none';
+  if (isIOS) document.getElementById('android').style.display = 'none';
+  // Try the app right away on phones. If it isn't installed, iPhone stays on this page with the App Store button.
+  if ((isAndroid || isIOS) && qs) { setTimeout(function(){ location.href = openHref; }, 250); }
+})();
+</script>
+</body>
+</html>
