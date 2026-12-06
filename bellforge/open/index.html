@@ -42,14 +42,17 @@
   var w = (q.get('w') || '').toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 6);
   var u = (q.get('u') || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20);
   var c = (q.get('c') || '').replace(/[^0-9a-fA-F-]/g, '').slice(0, 36);
+  var g = (q.get('g') || '').toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 8);
   var t = document.getElementById('title'), s = document.getElementById('sub'), hint = document.getElementById('hint');
-  if (w) { t.textContent = 'Try this BellForge workout'; s.textContent = 'Open it in the app to see the moves and start the timer.';
+  if (g) { t.textContent = 'Join my BellForge group'; s.textContent = 'Weekly XP league, group challenges and kudos. Open the app to join.';
+    hint.textContent = 'Install BellForge, sign in, then tap this link again to join the group.'; }
+  else if (w) { t.textContent = 'Try this BellForge workout'; s.textContent = 'Open it in the app to see the moves and start the timer.';
     hint.innerHTML = 'Or open BellForge, go to Workouts, then Community, and enter the code <span class="code">' + w + '</span>'; }
   else if (c) { t.textContent = 'Join my BellForge challenge'; s.textContent = u ? 'From @' + u + '. Open the app to join and see the leaderboard.' : 'Open the app to join and see the leaderboard.';
     if (u) hint.textContent = 'In the app, add @' + u + ' on the Social tab to join.'; }
   else if (u) { t.textContent = 'Add @' + u + ' on BellForge'; s.textContent = 'Become friends to compare workouts and challenge each other.';
     hint.textContent = 'In the app, add @' + u + ' on the Social tab.'; }
-  var params = new URLSearchParams(); if (w) params.set('w', w); if (u) params.set('u', u); if (c) params.set('c', c);
+  var params = new URLSearchParams(); if (w) params.set('w', w); if (u) params.set('u', u); if (c) params.set('c', c); if (g) params.set('g', g);
   var qs = params.toString();
   var ua = navigator.userAgent || '';
   var isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
